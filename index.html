@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GrainBroker Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+    <div id="view-auth" class="page-view">
+        <div class="auth-card">
+            <h1>GrainBroker</h1>
+            <div id="login-form">
+                <input type="email" id="email" placeholder="Email">
+                <input type="password" id="pass" placeholder="Password">
+                <button class="primary-btn" id="btn-login">Login</button>
+                <p onclick="toggleAuth(true)">New here? Create Account</p>
+            </div>
+            <div id="signup-form" style="display:none;">
+                <input type="text" id="reg-name" placeholder="Full Name">
+                <input type="tel" id="reg-phone" placeholder="Phone Number">
+                <input type="email" id="reg-email" placeholder="Email">
+                <input type="password" id="reg-pass" placeholder="Password">
+                <button class="primary-btn" id="btn-signup">Register</button>
+                <p onclick="toggleAuth(false)">Already have an account? Login</p>
+            </div>
+        </div>
+    </div>
+
+    <main id="app-ui" style="display:none;">
+        <header>
+            <span id="user-display">Welcome</span>
+            <button onclick="logout()" class="logout-btn">Logout</button>
+        </header>
+
+        <div id="view-bookings" class="page-content">
+            <div class="header-row">
+                <h2>Bookings</h2>
+                <button onclick="exportBookings()" class="secondary-btn">Excel</button>
+            </div>
+            <button class="fab" onclick="showBookingModal()">+ New Booking</button>
+            <div id="bookings-list"></div>
+        </div>
+
+        <div id="view-companies" class="page-content" style="display:none;">
+            <h2>Companies</h2>
+            <div id="company-form" class="card">
+                <input type="text" id="comp-name" placeholder="Company Name">
+                <input type="tel" id="comp-phone" placeholder="Phone">
+                <input type="text" id="comp-client" placeholder="Client Name">
+                <input type="text" id="comp-state" placeholder="State (Optional)">
+                <button class="primary-btn" id="btn-add-company">Add Company</button>
+            </div>
+            <div id="companies-list"></div>
+        </div>
+
+        <div id="view-analytics" class="page-content" style="display:none;">
+            <h2>Analytics</h2>
+            <div class="filters card">
+                <select id="filter-month">
+                    <option value="all">All Months</option>
+                    <option value="0">January</option>
+                    <option value="11">December</option>
+                </select>
+                <button onclick="downloadReport()" class="secondary-btn">Download Image</button>
+            </div>
+            <div id="report-container" class="card">
+                <div class="stat-box">
+                    <small>Total Brokerage</small>
+                    <h1 id="stat-brokerage">₹0</h1>
+                </div>
+                <div class="stat-box">
+                    <small>Total Shipped</small>
+                    <h1 id="stat-qty">0 MT</h1>
+                </div>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <div onclick="showView('bookings')">📦 Bookings</div>
+            <div onclick="showView('companies')">🏢 Companies</div>
+            <div onclick="showView('analytics')">📊 Analytics</div>
+        </nav>
+    </main>
+
+    <div id="modal-booking" class="modal" style="display:none;">
+        <div class="modal-content">
+            <h3>New Booking</h3>
+            <select id="book-grain"><option>Wheat</option><option>Rice</option><option>Maize</option></select>
+            <input type="number" id="book-qty" placeholder="Quantity (MT)">
+            <input type="number" id="book-price" placeholder="Price per MT (₹)">
+            <input type="number" id="book-perc" placeholder="Brokerage %">
+            <select id="book-from"><option value="">From Company</option></select>
+            <select id="book-to"><option value="">To Company</option></select>
+            <button class="primary-btn" id="btn-save-booking">Save Booking</button>
+            <button onclick="closeModal()" class="text-btn">Cancel</button>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

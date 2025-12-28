@@ -1,0 +1,33 @@
+:root {
+    --primary: #1b5e20;
+    --accent: #ffd600;
+    --bg: #f0f2f5;
+    --text: #333;
+}
+
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto; margin: 0; background: var(--bg); color: var(--text); }
+
+/* Layout */
+header { background: var(--primary); color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
+.page-content { padding: 15px; padding-bottom: 80px; }
+.card { background: white; padding: 15px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+
+/* Form Elements */
+input, select { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; box-sizing: border-box; }
+.primary-btn { background: var(--primary); color: white; border: none; padding: 15px; border-radius: 8px; width: 100%; font-weight: bold; margin-top: 10px; }
+.secondary-btn { background: #e8f5e9; color: var(--primary); border: 1px solid var(--primary); padding: 8px 15px; border-radius: 6px; }
+
+/* Navigation */
+.bottom-nav { position: fixed; bottom: 0; width: 100%; background: white; height: 65px; display: flex; border-top: 1px solid #ddd; }
+.bottom-nav div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; cursor: pointer; }
+
+/* Booking Card */
+.booking-card { border-left: 5px solid var(--primary); margin-bottom: 10px; padding: 12px; background: white; border-radius: 8px; }
+.booking-card h4 { margin: 0 0 5px 0; }
+.booking-card .meta { font-size: 13px; color: #666; display: flex; justify-content: space-between; }
+
+/* Modal */
+.modal { position: fixed; top:0; left:0; width: 100%; height:100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 100; }
+.modal-content { background: white; padding: 20px; width: 90%; border-radius: 15px; }
+
+.fab { position: fixed; bottom: 85px; right: 20px; background: var(--primary); color: white; border: none; padding: 15px 25px; border-radius: 50px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
